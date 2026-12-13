@@ -71,7 +71,7 @@ INSERT INTO estado_arriendo (id_estado, descripcion) VALUES
     (2, 'Entregado'),
     (3, 'Devuelto');
 
--- Clientes de prueba para iniciar con datos listos en el selector
+-- Clientes de prueba con RUT válido
 INSERT INTO cliente (rut, nombre, telefono) VALUES
     ('12345678-5', 'Camila Rojas', '987654321'),
-    ('18765432-K', 'Matías Soto', '912345678');
+    ('18765432-7', 'Matías Soto', '912345678');
