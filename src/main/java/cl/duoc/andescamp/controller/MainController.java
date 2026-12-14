@@ -22,6 +22,7 @@ import cl.duoc.andescamp.util.Validaciones;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
@@ -38,6 +39,10 @@ public class MainController {
             new ClienteDAOMySql(),
             new EquipoCampingDAOMySql()
     );
+
+    // Listas observables persistentes para que TableView y ComboBox se actualicen al instante
+    private final ObservableList<EquipoCamping> datosEquipos = FXCollections.observableArrayList();
+    private final ObservableList<Cliente> datosClientes = FXCollections.observableArrayList();
 
     // -------------------- Controles Pestaña 1: Equipos --------------------
     @FXML private ComboBox<TipoEquipo> cbTipo;
@@ -110,6 +115,7 @@ public class MainController {
         cbTipo.setItems(FXCollections.observableArrayList(TipoEquipo.values()));
         cbTipo.valueProperty().addListener((obs, anterior, actual) -> actualizarCamposPorTipo());
 
+        cbCliente.setItems(datosClientes);
         cbTemporada.setItems(FXCollections.observableArrayList(Temporada.values()));
         cbRelleno.setItems(FXCollections.observableArrayList(Relleno.values()));
         cbCombustible.setItems(FXCollections.observableArrayList(Combustible.values()));
@@ -127,6 +133,7 @@ public class MainController {
         colCostoTotal.setCellValueFactory(c ->
                 new SimpleStringProperty(Formato.pesos(c.getValue().calcularCostoArriendo())));
 
+        tablaEquipos.setItems(datosEquipos);
         tablaEquipos.setPlaceholder(new Label("No hay equipos arrendados para mostrar."));
     }
 
@@ -135,6 +142,7 @@ public class MainController {
         colNombreCliente.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getNombre()));
         colTelefonoCliente.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getTelefono()));
 
+        tablaClientes.setItems(datosClientes);
         tablaClientes.setPlaceholder(new Label("No hay clientes registrados."));
     }
 
@@ -184,7 +192,13 @@ public class MainController {
         txtCodigo.setText(seleccionado.getCodigo());
         txtCodigo.setDisable(true); // Regla C5: el código no se modifica una vez registrado
 
-        cbCliente.setValue(seleccionado.getCliente());
+        // Busca la instancia exacta en datosClientes por RUT para que el ComboBox la seleccione sin desfase
+        Cliente clienteMatch = datosClientes.stream()
+                .filter(c -> c.getRut().equals(seleccionado.getCliente().getRut()))
+                .findFirst()
+                .orElse(seleccionado.getCliente());
+        cbCliente.setValue(clienteMatch);
+
         txtMarca.setText(seleccionado.getMarca());
         txtAnioCompra.setText(String.valueOf(seleccionado.getAnioCompra()));
         txtDiasArriendo.setText(String.valueOf(seleccionado.getDiasArriendo()));
@@ -403,10 +417,12 @@ public class MainController {
     private void limpiarFormularioEquipo() {
         equipoEnEdicion = null;
         cbTipo.setDisable(false);
+        cbTipo.getSelectionModel().clearSelection();
         cbTipo.setValue(null);
         txtCodigo.setDisable(false);
         txtCodigo.clear();
         txtCodigo.setPromptText("Ej: CAR-001");
+        cbCliente.getSelectionModel().clearSelection();
         cbCliente.setValue(null);
         txtMarca.clear();
         txtAnioCompra.clear();
@@ -443,21 +459,20 @@ public class MainController {
 
     private void cargarEquipos() {
         try {
-            tablaEquipos.setItems(FXCollections.observableArrayList(service.listarEquipos()));
+            datosEquipos.setAll(service.listarEquipos());
+            tablaEquipos.refresh();
         } catch (PersistenciaException e) {
-            tablaEquipos.getItems().clear();
+            datosEquipos.clear();
             mostrarError("Error al cargar equipos: " + e.getMessage());
         }
     }
 
     private void cargarClientes() {
         try {
-            var clientes = FXCollections.observableArrayList(service.listarClientes());
-            tablaClientes.setItems(clientes);
-            cbCliente.setItems(clientes);
+            datosClientes.setAll(service.listarClientes());
+            tablaClientes.refresh();
         } catch (PersistenciaException e) {
-            tablaClientes.getItems().clear();
-            cbCliente.getItems().clear();
+            datosClientes.clear();
             mostrarError("Error al cargar clientes: " + e.getMessage());
         }
     }
