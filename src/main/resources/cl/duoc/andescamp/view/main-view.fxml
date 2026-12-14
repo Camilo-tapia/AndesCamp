@@ -18,7 +18,7 @@
 
 <VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="cl.duoc.andescamp.controller.MainController"
-      spacing="12" prefWidth="1180" prefHeight="660" style="-fx-font-size: 13px;">
+      spacing="12" prefWidth="1280" prefHeight="660" style="-fx-font-size: 13px;">
     <padding>
         <Insets top="16" right="16" bottom="16" left="16"/>
     </padding>
@@ -140,15 +140,15 @@
                 <VBox spacing="8" HBox.hgrow="ALWAYS">
                     <TableView fx:id="tablaEquipos" VBox.vgrow="ALWAYS">
                         <columns>
-                            <TableColumn fx:id="colCodigo" text="Código" prefWidth="82"/>
-                            <TableColumn fx:id="colTipo" text="Tipo" prefWidth="112"/>
-                            <TableColumn fx:id="colCliente" text="Cliente" prefWidth="165"/>
-                            <TableColumn fx:id="colMarca" text="Marca" prefWidth="105"/>
-                            <TableColumn fx:id="colDetalle" text="Detalle técnico" prefWidth="135"/>
+                            <TableColumn fx:id="colCodigo" text="Código" prefWidth="75"/>
+                            <TableColumn fx:id="colTipo" text="Tipo" prefWidth="100"/>
+                            <TableColumn fx:id="colCliente" text="Cliente" prefWidth="150"/>
+                            <TableColumn fx:id="colMarca" text="Marca" prefWidth="90"/>
+                            <TableColumn fx:id="colDetalle" text="Detalle técnico" prefWidth="125"/>
                             <TableColumn fx:id="colDias" text="Días" prefWidth="52"/>
-                            <TableColumn fx:id="colEstado" text="Estado" prefWidth="92"/>
-                            <TableColumn fx:id="colLimpieza" text="Limpieza prof." prefWidth="95"/>
-                            <TableColumn fx:id="colCostoTotal" text="Costo total" prefWidth="95"/>
+                            <TableColumn fx:id="colEstado" text="Estado" prefWidth="85"/>
+                            <TableColumn fx:id="colLimpieza" text="Limpieza prof." prefWidth="90"/>
+                            <TableColumn fx:id="colCostoTotal" text="Costo total" prefWidth="90"/>
                         </columns>
                     </TableView>
 
