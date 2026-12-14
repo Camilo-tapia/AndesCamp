@@ -92,9 +92,8 @@ public class ArriendoService {
                     + actual.getEstado() + " no puede pasar a " + modificado.getEstado() + ".");
         }
 
-        // Si cambió el cliente y el arriendo sigue activo, verificamos que el nuevo cliente no supere R2
-        if (!actual.getCliente().equals(modificado.getCliente())
-                && modificado.getEstado() != EstadoArriendo.DEVUELTO) {
+        // Si cambió el cliente, verificamos que el nuevo cliente no supere R2
+        if (!actual.getCliente().equals(modificado.getCliente())) {
             validarLimiteCliente(equipoDAO.obtenerTodos(), modificado.getCliente(), actual.getCodigo());
         }
 
@@ -120,18 +119,17 @@ public class ArriendoService {
         equipoDAO.eliminar(codigo);
     }
 
-    // Regla R2: máximo 3 equipos activos (no devueltos) por cliente
+    // Regla R2: máximo 3 equipos por cliente
     private void validarLimiteCliente(List<EquipoCamping> existentes, Cliente cliente, String codigoExcluido)
             throws ReglaNegocioException {
-        long activosCliente = existentes.stream()
+        long equiposCliente = existentes.stream()
                 .filter(e -> !e.getCodigo().equals(codigoExcluido))
-                .filter(e -> e.getEstado() != EstadoArriendo.DEVUELTO)
                 .filter(e -> e.getCliente().equals(cliente))
                 .count();
 
-        if (activosCliente >= MAX_EQUIPOS_POR_CLIENTE) {
+        if (equiposCliente >= MAX_EQUIPOS_POR_CLIENTE) {
             throw new ReglaNegocioException("Regla R2: el cliente " + cliente.getNombre()
-                    + " ya alcanzó el máximo de " + MAX_EQUIPOS_POR_CLIENTE + " equipos activos.");
+                    + " ya alcanzó el máximo de " + MAX_EQUIPOS_POR_CLIENTE + " equipos.");
         }
     }
 
