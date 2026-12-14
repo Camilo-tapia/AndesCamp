@@ -17,7 +17,7 @@ Aplicación de escritorio desarrollada en **Java 21**, **JavaFX** y **MySQL (JDB
    * **Base de datos:** `andescamp`
    * **URL JDBC:** `jdbc:mysql://localhost:3306/andescamp?useSSL=false&serverTimezone=UTC`
    * **Usuario:** `root`
-   * **Contraseña:** *(ajustar según la clave de tu servidor local en la clase de conexión ubicada en `src/main/java/cl/duoc/andescamp/util` o `dao`)*
+   * **Contraseña:** *(cambiar la constante `CLAVE` por la clave local de MySQL en la clase de conexión `src/main/java/cl/duoc/andescamp/connection/ConexionBD.java`)*
 
 ---
 
@@ -50,12 +50,13 @@ AndesCamp/
 ├── src/
 │   └── main/
 │       ├── java/cl/duoc/andescamp/
+│       │   ├── connection/          # Conexión a base de datos (ConexionBD)
 │       │   ├── controller/          # Controladores JavaFX (MainController)
 │       │   ├── dao/                 # Persistencia JDBC (interfaces e implementaciones MySQL)
 │       │   ├── exception/           # Excepciones personalizadas (Validacion, ReglaNegocio, Persistencia)
 │       │   ├── model/               # Entidades de dominio y enumeraciones
 │       │   ├── service/             # Lógica y reglas de negocio (ArriendoService)
-│       │   ├── util/                # Conexión a base de datos y validaciones
+│       │   ├── util/                # Validaciones
 │       │   ├── App.java             # Inicialización de escena JavaFX
 │       │   └── Launcher.java        # Punto de entrada principal
 │       └── resources/cl/duoc/andescamp/view/
@@ -72,7 +73,7 @@ AndesCamp/
   `Reservado` → `Entregado` → `Devuelto`.
 * **Validaciones de integridad y negocio:**
   * Verificación de RUT chileno (formato y dígito verificador).
-  * Control de límites de equipos activos por cliente y restricciones de capacidad.
+  * Control de máximo de 3 equipos por cliente (R2) y de 4 carpas, 6 sacos y 3 cocinillas activos (R3).
   * Validación de rangos en años de compra (`>= 2015`), días de arriendo (`1` a `30`) y parámetros técnicos por tipo de equipo.
 
 ---
