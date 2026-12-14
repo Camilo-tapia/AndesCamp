@@ -75,3 +75,11 @@ INSERT INTO estado_arriendo (id_estado, descripcion) VALUES
 INSERT INTO cliente (rut, nombre, telefono) VALUES
     ('12345678-5', 'Camila Rojas', '987654321'),
     ('18765432-7', 'Matías Soto', '912345678');
+
+-- Equipos de ejemplo asociados a los clientes de prueba
+INSERT INTO equipo_camping (
+    codigo, id_tipo, id_estado, rut_cliente, marca, anio_compra, dias_arriendo,
+    capacidad, temporada, temperatura_minima, relleno, combustible, quemadores
+) VALUES
+    ('CAR-001', 1, 1, '12345678-5', 'Doite', 2023, 5, 4, 'VERANO', NULL, NULL, NULL, NULL),
+    ('SAC-001', 2, 2, '18765432-7', 'Lippi', 2024, 3, NULL, NULL, -5, 'PLUMA', NULL, NULL);
